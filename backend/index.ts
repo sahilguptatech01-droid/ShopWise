@@ -26,18 +26,30 @@ Rules:
 type SearchArgs = {
   category: "laptop" | "mobile";
   max_budget: number;
+  
+
+
 };
 
 function productSearch({ category, max_budget }: SearchArgs) {
   return product.filter(
     (item) =>
       item.category.toLowerCase() === category &&
-      item.priceINR <= max_budget
+      item.priceINR <= max_budget 
   );
 }
 
+type specificationsArgs={
+  ramGB?:number,
+  storageGB?:number
+}
 
-
+function specificationsSearch({ramGB,storageGB}:specificationsArgs){
+  return product.filter((item)=>
+  (ramGB ==undefined ||item.specs.ramGB ==ramGB)
+   && ( storageGB===undefined ||item.specs.storageGB==storageGB)
+)
+}
 
 
 async function ai(messages:any[],toolChoice:"auto"|"required"="required"){
@@ -123,4 +135,6 @@ async  function llmCall(text:string){
   }
 }
 
-llmCall("Tell me about oneplus mobile").catch(console.error)
+llmCall("Find 5G phones with at least a 50MP camera.").catch(console.error)
+
+// console.log(specificationsSearch({ramGB:16}));
